@@ -932,7 +932,7 @@ function doUndo() {
 
 function doClearColor() {
   if (pending) return;
-  const cnt = [0, 0, 0, 0, 0, 0];
+  const cnt = new Array(COW_TYPES.length).fill(0);
   for (let i = 0; i < rack.length; i++) cnt[rack[i].type]++;
   let best = -1;
   let bc = 0;
@@ -979,7 +979,7 @@ function inRect(x, y, r) {
 
 /* ================= 提示：挑一只"现在就能拿、且最该拿"的牛牛 ================= */
 function findHintCow() {
-  const rackCount = [0, 0, 0, 0, 0, 0];
+  const rackCount = new Array(COW_TYPES.length).fill(0);
   for (let i = 0; i < rack.length; i++) rackCount[rack[i].type]++;
 
   let best = -1;
